@@ -1,0 +1,23 @@
+from functools import lru_cache
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    APP_NAME: str = "Smartlogi"
+    DEBUG: bool = True
+    DATABASE_URL: str
+    CHATBOT_API_URL: str = ""
+    CHATBOT_API_KEY: str = ""
+    CHATBOT_TIMEOUT: float = 15.0
+
+    model_config: SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        env_sensitive=True,
+        extra="ignore",
+    )
+
+@lru_cache
+def get_settings()-> Settings:
+    return Settings()
+
+settings = get_settings()
