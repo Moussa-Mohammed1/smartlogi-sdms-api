@@ -9,10 +9,10 @@ class Settings(BaseSettings):
     CHATBOT_API_KEY: str = ""
     CHATBOT_TIMEOUT: float = 15.0
 
-    model_config: SettingsConfigDict(
+    model_config= SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
-        env_sensitive=True,
+        case_sensitive=True,
         extra="ignore",
     )
 
